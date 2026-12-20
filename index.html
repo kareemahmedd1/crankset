@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bicycle crankset stress analysis</title>
+<meta name="claude:search" content="Interactive stress analysis of a bicycle crankset: the pedal spindle and the hollow crank axle under a standing rider's pedal force and the chain pull. Users rotate the crank, change force, chainring size, axle tube and materials, and see free-body diagrams, shear, moment and torque diagrams, Mohr's circle, a factor-of-safety sweep over crank angle and every equation with values substituted. Sticky section links, metallic drawings of the chainring, crank and axle, and a photo of the real part.">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e6eef0);--mute:light-dark(#4d5f68,#9fb3ba);--sea:light-dark(#bfe3ee,#1d4252);--line:light-dark(#d5dccd,#24404c);--force:light-dark(#d6127e,#ff5cae);--mom:light-dark(#a8551b,#f0a060);--card:light-dark(#ffffff,#112631);--steel:light-dark(#8aa3ae,#5d7a86)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0 0 .4em;font-weight:800}h1{font-size:clamp(24px,3vw,32px)}h2{font-size:clamp(24px,3vw,32px)}h3{font-size:18px}
+.wrap{max-width:1240px;margin:auto;padding:0 18px}section{padding:36px 0;border-top:1px solid var(--line)}
+p{max-width:70ch}.mute{color:var(--mute)}svg text{font-family:Overpass,system-ui,sans-serif;fill:var(--ink)}
+nav.top{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.top .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px 18px}
+nav.top a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:8px 14px;border-radius:999px}
+nav.top a:hover,nav.top a:focus-visible{background:var(--sea);outline:none}
+section h2{display:flex;align-items:center;gap:12px}
+section h2::before{content:"";width:10px;height:28px;border-radius:3px;background:var(--force)}
+figure,.big>div,ol.steps li{box-shadow:0 1px 2px rgba(19,36,46,.06),0 6px 20px rgba(19,36,46,.06)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<noscript><div style="background:#d6127e;color:#fff;padding:16px;font:600 17px Overpass,system-ui,sans-serif;text-align:center">This page needs JavaScript. Open the file in a web browser (Chrome, Edge, Firefox or Safari) to see the diagrams and calculations.</div></noscript>
+
+<style>
+header{background:linear-gradient(160deg,var(--sea),light-dark(#e6f4f8,#12303d));padding:34px 0 30px}
+.hero{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:36px;align-items:center}
+.photo{margin-top:14px;border:2px dashed var(--line);border-radius:14px;padding:12px;color:var(--mute);font-size:14px;text-align:center;background:light-dark(rgba(255,255,255,.5),rgba(0,0,0,.15))}
+.photo img{width:100%;max-height:270px;object-fit:contain;border-radius:10px;display:block}
+@media(max-width:820px){.hero{grid-template-columns:minmax(0,1fr)}}
+.views{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:10px;align-items:end}
+.views svg{width:100%;height:auto;display:block}.views small{display:block;text-align:center;font-size:13px;color:var(--mute)}
+.team{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}.team span{font-size:13px;color:var(--mute);font-weight:600;margin-right:2px}.team b{font-size:14px;font-weight:600;padding:5px 12px;border-radius:999px;background:light-dark(rgba(255,255,255,.75),rgba(0,0,0,.25));border:1px solid var(--line)}
+.tag{display:inline-block;font-size:13px;font-weight:600;color:var(--mute);margin-bottom:6px}
+.viewsrow{margin-top:22px;background:light-dark(#fff,#1b2830);border:1px solid var(--line);border-radius:14px;padding:16px 22px 14px;box-shadow:0 4px 18px rgba(20,40,60,.07)}.viewsrow .views{margin-top:4px;gap:28px;align-items:end;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.viewsrow .views svg{max-height:250px}.viewsrow #side{max-height:320px}.viewsrow .views small{margin-top:4px}
+.v3d{margin-top:16px;border-top:1px solid var(--line);padding-top:14px}.v3dhead{display:flex;gap:12px;align-items:center;flex-wrap:wrap}.v3dhead span{flex:1;font-size:13px;color:var(--mute);min-width:200px}
+.v3dhead button{font:inherit;font-size:14px;padding:6px 14px;border-radius:8px;border:1px solid var(--line);background:transparent;color:inherit;cursor:pointer}
+#m3d{height:360px;margin-top:10px;border-radius:10px;background:light-dark(#eef5f8,#13222b);cursor:grab;touch-action:none;overflow:hidden;position:relative}
+#m3d .no3d{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--mute);font-size:14px;padding:20px;text-align:center}
+.v3d small{display:block;text-align:center;font-size:13px;color:var(--mute);margin-top:6px}
+#angle{display:flex;gap:10px;align-items:center;margin-top:12px;font-weight:600}
+#angle input{flex:1;accent-color:var(--force);height:44px}
+</style>
+<header>
+ <div class="wrap hero">
+  <div>
+   <span class="tag">MDPS261 · Stress analysis project · Fall 2026</span>
+   <h1>Bicycle crankset: what breaks first when you stand on the pedal</h1>
+   <p>A rider's foot pushes the pedal. The pedal spindle bends like a cantilever. The crank arm turns that push into torque on the hollow crank axle, which is also bent by the pedal offset and the chain pull.</p>
+   <div class="team"><span>Prepared by</span><b>Omar Hassan</b><b>Karim Ahmed</b><b>Abu Bakr Atef</b></div>
+  </div>
+  <div>
+   <figure class="photo" id="photo" style="border-style:solid;margin:14px 0 0;background:#fff"><img src="data:image/webp;base64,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" alt="Real bicycle crankset: chainring with crank arms"><figcaption style="font-size:13px;color:#4d5f68;margin-top:6px;font-weight:400">The real part: a bicycle crankset</figcaption></figure>
+  </div>
+ </div>
+ <div class="wrap viewsrow">
+   <div id="angle"><label for="r_th2">Crank angle</label><input type="range" id="r_th2" min="-90" max="90" step="5"><span id="thv"></span></div>
+  <div class="views">
+   <div><svg id="side" viewBox="0 0 285 275" role="img" aria-label="Side view of crank, chainring and pedal"></svg><small>Side view (x–y)</small></div>
+   <div><svg id="top" viewBox="0 45 360 235" role="img" aria-label="Top view of axle, bearings, crank and pedal"></svg><small>Top view along the axle (z)</small></div>
+  </div>
+  <div class="v3d">
+   <div class="v3dhead"><b>3D model</b><span>Drag to turn it. It follows the inputs: crank length, chainring teeth, axle diameters, bearing positions and the crank angle.</span><button type="button" id="spin3" aria-pressed="false">Spin</button></div>
+   <div id="m3d" role="img" aria-label="3D model of the crankset. Pink arrow: pedal force. Orange arrow: chain pull. Blue rings: bearings A and B."></div>
+   <small>Pink: pedal force F · Orange: chain pull P · Blue: bearings A and B</small>
+  </div>
+ </div>
+</header>
+<nav class="top" aria-label="Sections"><div class="wrap"><a href="#in">Inputs</a><a href="#res">Results</a><a href="#fbd">Free-body diagrams</a><a href="#diag">Diagrams</a><a href="#sol">Step-by-step</a><a href="#mohrsec">Stress state</a></div></nav>
+
+<style>
+.inputs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px 22px;margin-top:12px}
+.inp label{display:flex;justify-content:space-between;gap:8px;font-weight:600;font-size:15px}.inp label span{color:var(--mute);font-weight:400}
+.row{display:flex;gap:8px;align-items:center}input[type=range]{flex:1;accent-color:var(--force);height:44px}
+input[type=number],select{font:16px Overpass,sans-serif;width:92px;padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}select{width:100%}
+input:focus-visible,select:focus-visible,button:focus-visible{outline:3px solid var(--force);outline-offset:2px}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+button{font:600 15px Overpass,sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}button.on{background:var(--ink);color:var(--bg)}
+#warn{color:var(--force);font-weight:600;min-height:1.5em}
+fieldset{border:0;padding:0;margin:0 0 14px}legend{font-weight:800;font-size:17px;margin-bottom:4px}
+</style>
+<section id="in">
+ <div class="wrap">
+  <h2>Inputs</h2>
+  <div id="inputs"></div>
+  <div class="btns">
+   <button type="button" id="b1" class="on">Case 1 · baseline</button>
+   <button type="button" id="b2">Case 2 · 34T chainring, crank at 30°</button>
+   <button type="button" id="b3">Design change · 30 mm axle</button>
+  </div>
+  <p id="warn"></p>
+ </div>
+</section>
+
+<style>
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px}
+.big>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
+.big b{display:block;font-size:30px;font-weight:800;line-height:1.1}.big small{color:var(--mute);font-size:14px}
+.bar{height:14px;border-radius:7px;background:var(--line);margin-top:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--force)}
+</style>
+<section id="res">
+ <div class="wrap">
+  <h2 id="verdict">Result</h2>
+  <p id="vsub" class="mute" style="margin-top:-4px"></p>
+  <div class="big" id="big"></div>
+ </div>
+</section>
+
+<style>
+.figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,520px),1fr));gap:22px}
+figure{margin:0;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+figcaption{font-weight:700;margin-bottom:4px}figure svg{width:100%;display:block}
+</style>
+<section id="fbd">
+ <div class="wrap">
+  <h2>Free-body diagrams</h2>
+  <p class="mute">The pedal spindle is a cantilever fixed in the crank. The crank axle is a beam on two bearings A and B. The pedal force reaches the axle end as a force F plus a couple F·a (pedal offset) and a torque F·L·cosθ (crank lever). The chain pulls back on the chainring at C.</p>
+  <div class="figs">
+   <figure><figcaption>Pedal spindle (cantilever)</figcaption><svg id="fbdS" viewBox="0 0 620 200"></svg></figure>
+   <figure><figcaption>Crank axle, vertical plane (y–z)</figcaption><svg id="fbdV" viewBox="0 0 620 230"></svg></figure>
+   <figure><figcaption>Crank axle, horizontal plane (x–z)</figcaption><svg id="fbdH" viewBox="0 0 620 230"></svg></figure>
+   <figure><figcaption>Section cut at the critical section</figcaption><svg id="cut" viewBox="0 0 620 260"></svg></figure>
+  </div>
+ </div>
+</section>
+
+<section id="diag">
+ <div class="wrap">
+  <h2>Shear, moment and torque along the axle</h2>
+  <div class="figs">
+   <figure><figcaption>Shear force V (N)</figcaption><svg id="dV" viewBox="0 0 620 230"></svg></figure>
+   <figure><figcaption>Bending moment M (N·m) and resultant</figcaption><svg id="dM" viewBox="0 0 620 230"></svg></figure>
+   <figure><figcaption>Torque T (N·m)</figcaption><svg id="dT" viewBox="0 0 620 160"></svg></figure>
+   <figure><figcaption>Factor of safety vs. crank angle</figcaption><svg id="sweep" viewBox="0 0 620 230"></svg></figure>
+  </div>
+ </div>
+</section>
+
+<style>
+ol.steps{list-style:none;padding:0;margin:0;display:grid;gap:14px;counter-reset:s}
+ol.steps li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px;counter-increment:s}
+ol.steps h3::before{content:counter(s) ". ";color:var(--force)}
+.eq{overflow-x:auto;padding:4px 0}.eq .katex{font-size:1.06em}.note{font-size:14px;color:var(--mute);margin:.2em 0 0}
+</style>
+<section id="sol">
+ <div class="wrap">
+  <h2>Step-by-step solution</h2>
+  <p class="mute">For each step: governing equation, current values substituted, result with units.</p>
+  <ol class="steps" id="steps"></ol>
+ </div>
+</section>
+
+<section id="mohrsec">
+ <div class="wrap">
+  <h2>Stress state at the axle's critical point</h2>
+  <div class="figs">
+   <figure><figcaption>Mohr's circle, outer fiber of the critical section (MPa)</figcaption><svg id="mohr" viewBox="0 0 520 300"></svg></figure>
+   <figure><figcaption>Design check: axle factor of safety vs. outer diameter (same wall thickness)</figcaption><svg id="fosd" viewBox="0 0 520 300"></svg></figure>
+  </div>
+ </div>
+</section>
+
+<style>footer{padding:24px 0 40px;font-size:14px;color:var(--mute)}</style>
+<footer><div class="wrap"><p style="margin:0 0 8px;font-weight:600">MDPS261 Stress Analysis, Cairo University, Fall 2026. Prepared by Omar Hassan, Karim Ahmed and Abu Bakr Atef.</p>Assumptions: static load; pedal force vertical; crank arm rigid; pedal turns freely on its bearings so the spindle carries no torque; bearings act as simple supports; chain top run horizontal; right crank unloaded; no stress concentration at threads, splines or shoulders. Material strengths are typical handbook values. Built for MDPS261, Cairo University.</div></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+const box=document.getElementById('m3d');
+if(!window.THREE){box.innerHTML='<div class="no3d">The 3D model needs an internet connection to load.</div>';return}
+let Rr;try{Rr=new THREE.WebGLRenderer({antialias:true,alpha:true})}catch(e){box.innerHTML='<div class="no3d">This browser cannot show 3D.</div>';return}
+Rr.setPixelRatio(Math.min(devicePixelRatio,2));box.appendChild(Rr.domElement);
+const Sc=new THREE.Scene(),Cm=new THREE.PerspectiveCamera(35,1,1,4000);
+Sc.add(new THREE.HemisphereLight(0xffffff,0x667788,0.9));const dl=new THREE.DirectionalLight(0xffffff,0.8);dl.position.set(200,300,400);Sc.add(dl);
+const M={steel:new THREE.MeshStandardMaterial({color:0xb8c2c8,metalness:0.7,roughness:0.35}),dark:new THREE.MeshStandardMaterial({color:0x2a3238,metalness:0.5,roughness:0.5}),
+bear:new THREE.MeshStandardMaterial({color:0x378ADD,metalness:0.3,roughness:0.4}),frame:new THREE.MeshStandardMaterial({color:0x99a3a9,transparent:true,opacity:0.22,depthWrite:false})};
+let W=null,rx=-0.42,ry=0.8,drag=null,spin=false,dist=650;
+const tube=(r,l,m,ri)=>{const sh=new THREE.Shape();sh.absarc(0,0,r,0,Math.PI*2);if(ri){const h=new THREE.Path();h.absarc(0,0,ri,0,Math.PI*2,true);sh.holes.push(h)}const g=new THREE.ExtrudeGeometry(sh,{depth:l,bevelEnabled:false,curveSegments:40});return new THREE.Mesh(g,m)};
+function build(s){
+ if(W){Sc.remove(W);W.traverse(o=>{if(o.geometry)o.geometry.dispose()})}
+ W=new THREE.Group();Sc.add(W);
+ const zB=s.zA+s.span,zc=zB+s.zc,a=s.e+s.t/2,th=s.th*Math.PI/180,rc=12.7/(2*Math.sin(Math.PI/s.N))*1000/1000;
+ const ax=tube(s.Do/2,zc+8+s.t/2,M.steel,s.Di/2);ax.position.z=-s.t/2;W.add(ax);
+ [s.zA,zB].forEach(z=>{const b=new THREE.Mesh(new THREE.TorusGeometry(s.Do/2+3,3.5,14,40),M.bear);b.position.z=z;W.add(b)});
+ const sh=tube(s.Do/2+8,s.span+10,M.frame);sh.position.z=s.zA-5;W.add(sh);
+ const rot=new THREE.Group();rot.rotation.z=th;W.add(rot);
+ const ring=new THREE.Shape(),n=s.N;for(let i=0;i<n*2;i++){const q=i/(n*2)*Math.PI*2,r=i%2?rc-3:rc+4;i?ring.lineTo(r*Math.cos(q),r*Math.sin(q)):ring.moveTo(r,0)}
+ const hl=new THREE.Path();hl.absarc(0,0,rc-13,0,Math.PI*2,true);ring.holes.push(hl);
+ const cr=new THREE.Mesh(new THREE.ExtrudeGeometry(ring,{depth:3,bevelEnabled:false}),M.dark);cr.position.z=zc-1.5;rot.add(cr);
+ for(let k=0;k<5;k++){const g=new THREE.Group(),b=new THREE.Mesh(new THREE.BoxGeometry(rc-10,9,5),M.dark);b.position.x=(rc-10)/2;g.add(b);g.rotation.z=k*Math.PI*2/5+Math.PI/5;g.position.z=zc-2;rot.add(g)}
+ const arm=new THREE.Mesh(new THREE.BoxGeometry(s.L,22,s.t),M.steel);arm.position.set(s.L/2,0,0);rot.add(arm);
+ [0,s.L].forEach(x=>{const e=tube(14,s.t,M.steel);e.position.set(x,0,-s.t/2);rot.add(e)});
+ const sp=tube(s.ds/2,s.e,M.steel);sp.position.set(s.L,0,-s.t/2-s.e);rot.add(sp);
+ const ped=new THREE.Mesh(new THREE.BoxGeometry(70,14,Math.max(40,s.e*1.5)),M.dark);ped.position.set(s.L,0,-a);
+ const pg=new THREE.Group();pg.position.copy(ped.position);ped.position.set(0,0,0);pg.add(ped);pg.rotation.z=-th;rot.add(pg);
+ const F=new THREE.ArrowHelper(new THREE.Vector3(0,-1,0),new THREE.Vector3(0,0,0),95,0xd81b7a,22,14);F.position.set(0,110,0);pg.add(F);
+ const P=new THREE.ArrowHelper(new THREE.Vector3(-1,0,0),new THREE.Vector3(0,0,0),110,0xc0601a,20,12);P.position.set(-5,rc,zc+3);W.add(P);
+ W.position.set(-s.L*0.25,0,-zc*0.3);dist=Math.max(520,s.L*2.6+rc*1.6);
+}
+function size(){const w=box.clientWidth,h=box.clientHeight;if(!w)return;Rr.setSize(w,h);Cm.aspect=w/h;Cm.updateProjectionMatrix()}
+size();addEventListener('resize',size);
+box.addEventListener('pointerdown',e=>{drag=[e.clientX,e.clientY];box.setPointerCapture(e.pointerId);box.style.cursor='grabbing'});
+box.addEventListener('pointermove',e=>{if(!drag)return;ry+=(e.clientX-drag[0])*0.01;rx=Math.max(-1.4,Math.min(1.4,rx+(e.clientY-drag[1])*0.01));drag=[e.clientX,e.clientY]});
+const up=()=>{drag=null;box.style.cursor='grab'};box.addEventListener('pointerup',up);box.addEventListener('pointercancel',up);
+const sb=document.getElementById('spin3');sb.onclick=()=>{spin=!spin;sb.setAttribute('aria-pressed',spin);sb.textContent=spin?'Stop':'Spin'};
+window.build3d=s=>{try{build(s)}catch(e){}};
+(function loop(){requestAnimationFrame(loop);if(spin&&!drag)ry+=0.006;Cm.position.set(dist*Math.sin(ry)*Math.cos(rx),dist*Math.sin(-rx),dist*Math.cos(ry)*Math.cos(rx));Cm.lookAt(0,0,0);Rr.render(Sc,Cm)})();
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.9/katex.min.js"></script>
+<script>
+{
+const AX=[['AISI 4130 normalized',460],['AISI 4140 Q&T 650 °C',655],['AISI 1045 cold-drawn',530],['Al 7075-T6',503],['Ti-6Al-4V',880]];
+const SP=[['AISI 4140 Q&T 650 °C',655],['AISI 4130 normalized',460],['AISI 1045 cold-drawn',530],['Ti-6Al-4V',880]];
+const DEF={F:1500,th:0,L:170,e:48,t:14,N:44,zA:25,span:60,zc:15,Do:24,Di:18,ds:14,ma:0,ms:0};
+const G=[
+ ['Rider and drive',[['F','Pedal force F','N',300,3000,50],['th','Crank angle θ (0 = forward horizontal)','°',-90,90,5],['L','Crank length L','mm',150,185,2.5],['N','Chainring teeth','',22,56,1]]],
+ ['Pedal spindle',[['e','Spindle lever e (crank face to foot)','mm',20,70,1],['t','Crank arm thickness t','mm',8,25,1],['ds','Spindle diameter d_s','mm',10,20,0.5]]],
+ ['Crank axle',[['zA','Crank to bearing A','mm',10,50,1],['span','Bearing span A–B','mm',40,100,1],['zc','Bearing B to chainring','mm',5,40,1],['Do','Axle outer diameter','mm',15,35,0.5],['Di','Axle inner diameter','mm',0,30,0.5]]]];
+const F_=G.flatMap(g=>g[1]);
+const S={...DEF};
+const box=document.getElementById('inputs');
+box.innerHTML=G.map(([t,fs])=>`<fieldset><legend>${t}</legend><div class="inputs">${fs.map(([id,n,u,mi,ma,st])=>`<div class="inp"><label for="r_${id}">${n} <span>${u}</span></label><div class="row"><input type="range" id="r_${id}" min="${mi}" max="${ma}" step="${st}"><input type="number" id="n_${id}" min="${mi}" max="${ma}" step="${st}" aria-label="${n}"></div></div>`).join('')}</div></fieldset>`).join('')+
+ `<fieldset><legend>Materials</legend><div class="inputs"><div class="inp"><label for="ma">Axle material</label><select id="ma">${AX.map((m,i)=>`<option value="${i}">${m[0]} · S_y ${m[1]} MPa</option>`).join('')}</select></div><div class="inp"><label for="ms">Spindle material</label><select id="ms">${SP.map((m,i)=>`<option value="${i}">${m[0]} · S_y ${m[1]} MPa</option>`).join('')}</select></div></div></fieldset>`;
+function sync(){F_.forEach(([id])=>{document.getElementById('r_'+id).value=S[id];document.getElementById('n_'+id).value=S[id]});document.getElementById('ma').value=S.ma;document.getElementById('ms').value=S.ms;document.getElementById('r_th2').value=S.th}
+const set=(id,v)=>{S[id]=v;sync();mark(null);run()};
+F_.forEach(([id])=>['r_','n_'].forEach(p=>document.getElementById(p+id).addEventListener('input',e=>{const v=parseFloat(e.target.value);if(!isNaN(v))set(id,v)})));
+document.getElementById('r_th2').addEventListener('input',e=>set('th',+e.target.value));
+document.getElementById('ma').addEventListener('change',e=>set('ma',+e.target.value));
+document.getElementById('ms').addEventListener('change',e=>set('ms',+e.target.value));
+const PRE={b1:{},b2:{N:34,th:30},b3:{Do:30,Di:24}};
+function mark(b){['b1','b2','b3'].forEach(x=>document.getElementById(x).classList.toggle('on',x===b))}
+Object.keys(PRE).forEach(b=>document.getElementById(b).addEventListener('click',()=>{Object.assign(S,DEF,PRE[b]);sync();mark(b);run()}));
+
+function solve(s){
+ const m=1e-3,F=s.F,L=s.L*m,e=s.e*m,t=s.t*m,zA=s.zA*m,span=s.span*m,zB=zA+span,zc=zB+s.zc*m,Do=s.Do*m,Di=s.Di*m,ds=s.ds*m;
+ const a=e+t/2,rc=12.7e-3/(2*Math.sin(Math.PI/s.N)),cth=Math.cos(s.th*Math.PI/180),T=F*L*cth,P=T/rc;
+ const Sya=AX[s.ma][1],Sys=SP[s.ms][1];
+ // spindle
+ const Ms=F*e,As=Math.PI*ds*ds/4,Is=Math.PI*ds**4/64,ss=Ms*(ds/2)/Is/1e6,tVs=4*F/(3*As)/1e6,ns=Sys/ss,nsNA=Sys/(Math.sqrt(3)*tVs);
+ // axle
+ const RAy=F*(zB+a)/span,RBy=F-RAy,RBx=P*(zc-zA)/span,RAx=P-RBx;
+ const Mv=z=>F*(z+a)-(z>zA?RAy*(z-zA):0)-(z>zB?RBy*(z-zB):0);
+ const Mh=z=>(z>zA?RAx*(z-zA):0)+(z>zB?RBx*(z-zB):0);
+ const Vy=z=>-F+(z>zA?RAy:0)+(z>zB?RBy:0);
+ const Vx=z=>(z>zA?RAx:0)+(z>zB?RBx:0)-(z>zc?P:0);
+ const Tq=z=>(z>=0&&z<zc)?T:0;
+ const sec=[['A',zA],['B',zB]].map(([n,z])=>{const v=Mv(z),h=Mh(z);return{n,z,Mv:v,Mh:h,M:Math.hypot(v,h)}});
+ const cr=sec[0].M>=sec[1].M-1e-9?sec[0]:sec[1];
+ const A=Math.PI*(Do*Do-Di*Di)/4,I=Math.PI*(Do**4-Di**4)/64,J=2*I,c=Do/2;
+ const sig=cr.M*c/I/1e6,tau=T*c/J/1e6,R=Math.sqrt((sig/2)**2+tau**2),s1=sig/2+R,s2=sig/2-R,vm=Math.sqrt(sig*sig+3*tau*tau);
+ const zin=cr.n=='A'?(zA+zB)/2:(zA+zB)/2;
+ const V=Math.hypot(Vy(zin),Vx(zin)),Q=(2/3)*((Do/2)**3-(Di/2)**3),tw=Do-Di,tV=V*Q/(I*tw)/1e6,tNA=tau+tV,vmNA=Math.sqrt(3)*tNA;
+ const gpt=vmNA>vm?'neutral axis':'outer fiber',vmax=Math.max(vm,vmNA),na=Sya/vmax,nT=Sya/(2*R);
+ const gov=na<=ns?'axle':'spindle',n=Math.min(na,ns);
+ return{F,L,e,t,a,zA,zB,zc,span,Do,Di,ds,rc,cth,T,P,Sya,Sys,Ms,As,Is,ss,tVs,ns,nsNA,RAy,RBy,RAx,RBx,Mv,Mh,Vy,Vx,Tq,sec,cr,A,I,J,c,sig,tau,R,s1,s2,vm,V,Q,tw,tV,tNA,vmNA,gpt,vmax,na,nT,gov,n};
+}
+window.solveCrank=s=>solve({...DEF,...s});
+
+const f=(v,p)=>{if(p!==undefined)return (+v).toFixed(p);const a=Math.abs(v);const q=a>=1000?0:a>=100?1:a>=10?2:3;return (+v).toFixed(q)};
+const fp=v=>v<0?`(${f(v)})`:f(v);
+const tex=t=>{try{return katex.renderToString(t,{throwOnError:false})}catch(e){return '<code>'+t+'</code>'}};
+const css=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const T_=(x,y,t,a='middle',st='')=>`<text x="${x}" y="${y}" text-anchor="${a}" style="font-size:13px;${st}">${t}</text>`;
+function arrow(x1,y1,x2,y2,col,w=2.6){const a=Math.atan2(y2-y1,x2-x1),h=10;return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="${w}"/><path d="M${x2} ${y2} L${x2-h*Math.cos(a-0.4)} ${y2-h*Math.sin(a-0.4)} L${x2-h*Math.cos(a+0.4)} ${y2-h*Math.sin(a+0.4)}Z" fill="${col}"/>`}
+const bear=(x,y)=>`<rect x="${x-12}" y="${y-22}" width="24" height="44" rx="4" fill="none" stroke="${css('--ink')}" stroke-width="2"/><circle cx="${x}" cy="${y-13}" r="4" fill="${css('--ink')}"/><circle cx="${x}" cy="${y+13}" r="4" fill="${css('--ink')}"/>`;
+
+function side(r,s){
+ const cx=150,cy=165,k=0.55,ink=css('--ink'),fc=css('--force'),th=s.th*Math.PI/180;
+ const R=r.rc*1000*k,px=cx+s.L*k*Math.cos(th),py=cy-s.L*k*Math.sin(th);
+ let d='<defs><radialGradient id="gr" cx="40%" cy="35%"><stop offset="0" stop-color="#f2f5f7"/><stop offset=".6" stop-color="#9fb2bb"/><stop offset="1" stop-color="#5b6c74"/></radialGradient><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4a5d66"/><stop offset=".5" stop-color="#1c2b33"/><stop offset="1" stop-color="#0d171c"/></linearGradient></defs>';
+ let teeth='';const Nt=s.N;for(let i=0;i<Nt;i++){const a0=2*Math.PI*i/Nt,a1=a0+Math.PI/Nt*0.55,a2=a0+Math.PI/Nt;teeth+=`${cx+R*Math.cos(a0)},${cy+R*Math.sin(a0)} ${cx+(R+6)*Math.cos(a0+Math.PI/Nt*0.2)},${cy+(R+6)*Math.sin(a0+Math.PI/Nt*0.2)} ${cx+(R+6)*Math.cos(a1)},${cy+(R+6)*Math.sin(a1)} ${cx+R*Math.cos(a2)},${cy+R*Math.sin(a2)} `}
+ let g=d+`<polygon points="${teeth}" fill="url(#gr)" stroke="#4a5a62" stroke-width="1"/><circle cx="${cx}" cy="${cy}" r="${R-9}" fill="none" stroke="#6d7f88" stroke-width="2"/>`;
+ for(let i=0;i<5;i++){const a=th+i*2*Math.PI/5+Math.PI/5;g+=`<line x1="${cx}" y1="${cy}" x2="${cx+(R-12)*Math.cos(a)}" y2="${cy-(R-12)*Math.sin(a)}" stroke="#56666e" stroke-width="7" stroke-linecap="round"/>`}
+ g+=`<path d="M${cx} ${cy-R-3} H 6" stroke="${ink}" stroke-width="4" stroke-dasharray="7 3"/>`+arrow(cx-30,cy-R-14,cx-95,cy-R-14,css('--mom'))+T_(cx-62,cy-R-20,`chain P ${f(r.P)} N`,'middle',`fill:${css('--mom')};font-weight:700`);
+ const nx=-Math.sin(th),ny=-Math.cos(th),w0=9,w1=6;
+ g+=`<polygon points="${cx+nx*w0},${cy+ny*w0} ${px+nx*w1},${py+ny*w1} ${px-nx*w1},${py-ny*w1} ${cx-nx*w0},${cy-ny*w0}" fill="url(#ga)" stroke="#0d171c" stroke-width="1.5"/>`;
+ g+=`<circle cx="${cx}" cy="${cy}" r="11" fill="url(#gr)" stroke="${ink}" stroke-width="2"/><circle cx="${cx}" cy="${cy}" r="3.5" fill="${ink}"/>`;
+ g+=`<rect x="${px-26}" y="${py-9}" width="52" height="18" rx="4" fill="#26343b" stroke="#0d171c"/><path d="M${px-20} ${py-9}v18M${px-10} ${py-9}v18M${px} ${py-9}v18M${px+10} ${py-9}v18M${px+20} ${py-9}v18" stroke="#5b6c74" stroke-width="2"/><circle cx="${px}" cy="${py}" r="3" fill="#9fb2bb"/>`;
+ g+=arrow(px,py-64,px,py-12,fc)+T_(px,py-70,`F ${f(r.F)} N`,'middle',`fill:${fc};font-weight:700`);
+ g+=T_(cx-R-6,cy+R+4,`θ = ${s.th}°`,'end');
+ g+=T_(cx,cy+R+24,`${s.N}T chainring`,'middle','fill:'+css('--mute'));
+ return g;
+}
+function top(r,s){
+ const ink=css('--ink'),fc=css('--force'),y=150,z0=150,k=1.6,X=z=>z0+z*1000*k;
+ let g=`<defs><linearGradient id="gx" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eef3f5"/><stop offset=".45" stop-color="#9fb2bb"/><stop offset="1" stop-color="#4f5f67"/></linearGradient></defs><rect x="${X(0)}" y="${y-s.Do*k/2}" width="${X(r.zc)+10-X(0)}" height="${s.Do*k}" rx="4" fill="url(#gx)" stroke="#4f5f67"/>`;
+ g+=`<rect x="${X(r.zA)-6}" y="${y-s.Do*k/2-26}" width="${X(r.zB)-X(r.zA)+12}" height="${s.Do*k+52}" rx="6" fill="none" stroke="${css('--mute')}" stroke-dasharray="4 3"/>`+T_((X(r.zA)+X(r.zB))/2,y-s.Do*k/2-32,'frame (BB shell)','middle','fill:'+css('--mute'));
+ g+=bear(X(r.zA),y)+bear(X(r.zB),y);
+ g+=`<rect x="${X(r.zc)-3}" y="${y-70}" width="6" height="140" fill="${css('--steel')}" stroke="${ink}"/>`;
+ g+=`<rect x="${X(0)-s.t*k}" y="${y-60}" width="${s.t*k}" height="120" rx="3" fill="${ink}" opacity=".8"/>`;
+ g+=`<rect x="${X(0)-s.t*k-s.e*k-20}" y="${y-60-s.ds*k/2}" width="${s.e*k+20}" height="${s.ds*k}" fill="${css('--steel')}" stroke="${ink}"/>`;
+ g+=`<rect x="${X(0)-s.t*k-s.e*k-40}" y="${y-74}" width="54" height="28" rx="4" fill="none" stroke="${ink}" stroke-width="1.5"/>`;
+ g+=`<circle cx="${X(0)-s.t*k-s.e*k}" cy="${y-60}" r="5" fill="${fc}"/>`+T_(X(0)-s.t*k-s.e*k,y-84,'F (into page)','middle',`fill:${fc};font-weight:700`);
+ g+=T_(X(r.zA),y+44,'A','middle','font-weight:800')+T_(X(r.zB),y+44,'B','middle','font-weight:800')+T_(X(r.zc),y+88,'C chainring','middle','font-weight:800')+T_(X(0)-s.t*k/2,y+76,'crank','middle','font-weight:800')+T_(X(0)-s.t*k-s.e*k,y-26,'pedal spindle','middle');
+ g+=`<path d="M${X(0)} ${y+100}h${X(r.zA)-X(0)}" stroke="${css('--mute')}"/>`+T_((X(0)+X(r.zA))/2,y+114,`${s.zA}`,'middle','fill:'+css('--mute'));
+ g+=`<path d="M${X(r.zA)} ${y+100}h${X(r.zB)-X(r.zA)}" stroke="${css('--mute')}"/>`+T_((X(r.zA)+X(r.zB))/2,y+114,`${s.span} mm`,'middle','fill:'+css('--mute'));
+ return g;
+}
+const X0=50,X1=570;
+function fbdS(r,s){
+ const ink=css('--ink'),fc=css('--force'),y=100,x0=120,x1=470;
+ let g=`<rect x="70" y="40" width="50" height="120" fill="${css('--steel')}"/><path d="M70 40v120" stroke="${ink}" stroke-width="2"/>`;
+ for(let i=0;i<8;i++)g+=`<path d="M70 ${44+i*15}l-12 10" stroke="${ink}"/>`;
+ g+=`<rect x="${x0}" y="${y-10}" width="${x1-x0+30}" height="20" fill="${css('--steel')}" stroke="${ink}"/>`;
+ g+=arrow(x1,y-80,x1,y-12,fc)+T_(x1,y-86,`F = ${f(r.F)} N`,'middle',`fill:${fc};font-weight:700`);
+ g+=`<path d="M${x0} ${y+36}h${x1-x0}" stroke="${css('--mute')}"/>`+T_((x0+x1)/2,y+52,`e = ${s.e} mm`,'middle','fill:'+css('--mute'));
+ g+=T_(x0+6,y-22,'root (crank face)','start','font-weight:700');
+ g+=T_(95,180,'crank','middle','fill:'+css('--mute'));
+ g+=T_(600,y+80,`M_root = F·e = ${f(r.Ms)} N·m,  V = ${f(r.F)} N,  T = 0`,'end',`fill:${css('--mom')};font-weight:700`);
+ return g;
+}
+function fbdA(r,plane){
+ const sx=z=>X0+(X1-X0)*z/(r.zc*1.02),y=110,fc=css('--force'),ink=css('--ink'),mo=css('--mom');
+ let g=`<rect x="${sx(0)}" y="${y-6}" width="${sx(r.zc)-sx(0)}" height="12" rx="3" fill="${css('--steel')}"/>`;
+ g+=bear(sx(r.zA),y)+bear(sx(r.zB),y);
+ const lbl=(z,t)=>T_(sx(z),y+56,t,'middle','font-weight:800');
+ g+=lbl(0,'crank')+lbl(r.zA,'A')+lbl(r.zB,'B')+lbl(r.zc,'C');
+ const va=(x,val,name,left)=>{const up=val>=0;return arrow(x,up?y+72:y+26,x,up?y+26:y+72,ink)+T_(x+(left?-6:6),y+90,`${name} = ${f(Math.abs(val))} N ${up?'↑':'↓'}`,left?'end':'start')};
+ if(plane=='v'){
+  g+=arrow(sx(0),y-80,sx(0),y-8,fc)+T_(sx(0)+6,y-70,`F = ${f(r.F)} N`,'start',`fill:${fc};font-weight:700`);
+  g+=`<path d="M${sx(0)+22} ${y+28} A26 26 0 1 1 ${sx(0)+26} ${y-10}" fill="none" stroke="${mo}" stroke-width="2.4"/>`+T_(sx(0)+30,y-40,`F·a = ${f(r.F*r.a)} N·m`,'start',`fill:${mo};font-weight:700`);
+  g+=va(sx(r.zA),r.RAy,'R_Ay',true)+va(sx(r.zB),r.RBy,'R_By',false);
+  g+=T_(10,18,'+y ↑','start');
+ }else{
+  g+=arrow(sx(r.zc),y-8,sx(r.zc),y-80,fc)+T_(sx(r.zc)-6,y-86,`P = ${f(r.P)} N (chain)`,'end',`fill:${fc};font-weight:700`);
+  const vb=(x,val,name,left)=>{const up=val<0;return arrow(x,up?y+72:y+26,x,up?y+26:y+72,ink)+T_(x+(left?-6:6),y+90,`${name} = ${f(Math.abs(val))} N ${up?'↑':'↓'}`,left?'end':'start')};
+  g+=vb(sx(r.zA),r.RAx,'R_Ax',true)+vb(sx(r.zB),r.RBx,'R_Bx',false);
+  g+=T_(10,18,'chain side ↑ (top view)','start');
+ }
+ return g;
+}
+function plot(fns,cols,names,H,mark,zmax){
+ const N=400,top=24,bot=H-30,sx=x=>X0+(X1-X0)*x;
+ const data=fns.map(fn=>{const a=[];for(let i=0;i<=N;i++){const x=i/N;a.push([x,fn(x)]);(fn.j||[]).forEach(j=>{if(x<j&&(i+1)/N>=j){a.push([j,fn(j-1e-9)]);a.push([j,fn(j+1e-9)])}})}return a});
+ let mx=1e-9,mn=0;data.flat().forEach(([,v])=>{mx=Math.max(mx,v);mn=Math.min(mn,v)});
+ const sy=v=>top+(bot-top)*(mx-v)/(mx-mn||1);
+ let g=`<line x1="${X0}" y1="${sy(0)}" x2="${X1}" y2="${sy(0)}" stroke="${css('--mute')}"/>`;
+ data.forEach((a,k)=>{const p=a.map(([x,v])=>`${sx(x).toFixed(1)},${sy(v).toFixed(1)}`).join(' ');const last=k==fns.length-1;
+  g+=`<polygon points="${sx(0)},${sy(0)} ${p} ${sx(1)},${sy(0)}" fill="${cols[k]}" opacity="${last?0.16:0.05}"/><polyline points="${p}" fill="none" stroke="${cols[k]}" stroke-width="${last?2.6:1.6}" ${!last?'stroke-dasharray="5 4"':''}/>`});
+ (mark||[]).forEach(([x,v,t])=>{g+=`<circle cx="${sx(x)}" cy="${sy(v)}" r="4" fill="${cols[cols.length-1]}"/>`+T_(sx(x)+6,sy(v)-8,t,'start','font-weight:700')});
+ g+=names.map((n,k)=>T_(X1-4,16+15*k,n,'end',`fill:${cols[k]};font-weight:600`)).join('');
+ g+=T_(X0-6,sy(mx)+4,f(mx),'end')+(mn<-1e-6?T_(X0-6,sy(mn)+4,f(mn),'end'):'');
+ return g;
+}
+function cutFig(r){
+ const ink=css('--ink'),fc=css('--force'),mo=css('--mom'),y=130,zc=r.cr.z,sx=z=>70+300*z/zc;
+ let g=`<rect x="70" y="${y-8}" width="300" height="16" fill="${css('--steel')}"/><path d="M370 ${y-40}v80" stroke="${fc}" stroke-dasharray="4 3" stroke-width="2"/>`;
+ g+=T_(20,24,`Left segment: crank end → cut at ${r.cr.n} (z = ${f(zc*1000,0)} mm)`,'start','font-weight:700');
+ g+=arrow(72,y-80,72,y-10,fc)+T_(80,y-68,`F ${f(r.F)} N`,'start',`fill:${fc}`);
+ g+=`<path d="M60 ${y+30} A22 22 0 1 1 62 ${y-14}" fill="none" stroke="${mo}" stroke-width="2"/>`+T_(30,y+58,`F·a ${f(r.F*r.a)}`,'start',`fill:${mo}`)+T_(30,y+76,`T ${f(r.T)} N·m`,'start',`fill:${mo}`);
+ if(r.cr.n=='B'){g+=arrow(sx(r.zA),y+70,sx(r.zA),y+12,ink)+T_(sx(r.zA),y+88,`R_Ay ${f(r.RAy)}`)}
+ const rows=[['Internal loads at the cut',ink,700],['N = 0',ink,400],[`V_y = ${f(r.Vy(zc+1e-9))} N`,ink,400],[`V_x = ${f(r.Vx(zc+1e-9))} N`,ink,400],[`M (y–z) = ${f(r.cr.Mv)} N·m`,mo,600],[`M (x–z) = ${f(r.cr.Mh)} N·m`,mo,600],[`T = ${f(r.T)} N·m`,mo,600],[`Resultant M = ${f(r.cr.M)} N·m`,mo,800]];
+ rows.forEach(([t,c,w],i)=>g+=T_(400,y-70+20*i,t,'start',`fill:${c};font-weight:${w}`));
+ return g;
+}
+function mohr(r){
+ const W=520,H=300,cx0=W/2,cyy=H/2,ext=Math.max(Math.abs(r.s1),Math.abs(r.s2),r.R)*1.15,k=(Math.min(W,H)/2-20)/ext,X=v=>cx0+(v-r.sig/2)*k,Y=v=>cyy+v*k;
+ const fc=css('--force'),ink=css('--ink'),mu=css('--mute');
+ let g=`<line x1="10" y1="${cyy}" x2="${W-10}" y2="${cyy}" stroke="${mu}"/><line x1="${X(0)}" y1="12" x2="${X(0)}" y2="${H-12}" stroke="${mu}"/>`;
+ g+=`<circle cx="${X(r.sig/2)}" cy="${cyy}" r="${r.R*k}" fill="${fc}" fill-opacity=".08" stroke="${fc}" stroke-width="2.4"/><line x1="${X(r.sig)}" y1="${Y(r.tau)}" x2="${X(0)}" y2="${Y(-r.tau)}" stroke="${ink}" stroke-width="1.5"/>`;
+ g+=`<circle cx="${X(r.sig)}" cy="${Y(r.tau)}" r="4.5" fill="${ink}"/><circle cx="${X(0)}" cy="${Y(-r.tau)}" r="4.5" fill="${ink}"/>`;
+ g+=T_(X(r.sig)+6,Y(r.tau)+16,`(${f(r.sig)}, ${f(r.tau)})`,'start')+T_(X(0)-6,Y(-r.tau)-8,`(0, −${f(r.tau)})`,'end');
+ g+=T_(X(r.s1)+6,cyy-8,`σ₁ ${f(r.s1)}`,'start','font-weight:700')+T_(X(r.s2)-6,cyy+18,`σ₂ ${f(r.s2)}`,'end','font-weight:700');
+ g+=`<line x1="${X(r.sig/2)}" y1="${cyy}" x2="${X(r.sig/2)}" y2="${cyy-r.R*k}" stroke="${fc}" stroke-dasharray="4 3"/>`+T_(X(r.sig/2)+6,cyy-r.R*k+14,`τ_max ${f(r.R)}`,'start',`fill:${fc};font-weight:700`);
+ return g+T_(W-12,cyy-6,'σ','end');
+}
+function lineChart(xs,series,cols,names,xl,yl,cur,W=620,H=230){
+ const l=50,rr=W-20,t=20,b=H-40;let ymax=0;series.forEach(s=>s.forEach(v=>ymax=Math.max(ymax,Math.min(v,8))));ymax=Math.max(3,Math.ceil(ymax));
+ const X=x=>l+(rr-l)*(x-xs[0])/(xs[xs.length-1]-xs[0]),Y=v=>b-(b-t)*Math.min(v,ymax)/ymax,mu=css('--mute');
+ let g=`<line x1="${l}" y1="${b}" x2="${rr}" y2="${b}" stroke="${mu}"/><line x1="${l}" y1="${t}" x2="${l}" y2="${b}" stroke="${mu}"/>`;
+ [1,2].forEach(v=>g+=`<line x1="${l}" y1="${Y(v)}" x2="${rr}" y2="${Y(v)}" stroke="${mu}" stroke-dasharray="3 4"/>`+T_(l-6,Y(v)+4,`n=${v}`,'end'));
+ series.forEach((s,k)=>g+=`<polyline points="${s.map((v,i)=>X(xs[i])+','+Y(v)).join(' ')}" fill="none" stroke="${cols[k]}" stroke-width="2.4"/>`+T_(rr-4,16+15*k,names[k],'end',`fill:${cols[k]};font-weight:600`));
+ if(cur)g+=`<line x1="${X(cur[0])}" y1="${t}" x2="${X(cur[0])}" y2="${b}" stroke="${css('--force')}" stroke-dasharray="2 3"/><circle cx="${X(cur[0])}" cy="${Y(cur[1])}" r="6" fill="${css('--force')}"/>`+T_(X(cur[0])+8,Y(cur[1])-8,cur[2],'start',`fill:${css('--force')};font-weight:700`);
+ const span=xs[xs.length-1]-xs[0],stp=span>=150?30:5;for(let x=Math.ceil(xs[0]/stp)*stp;x<=xs[xs.length-1]+1e-9;x+=stp)g+=T_(X(x),b+16,x);
+ return g+T_((l+rr)/2,b+34,xl,'middle','fill:'+mu);
+}
+function steps(r,s){
+ const L=[],add=(h,eqs,note)=>L.push(`<li><h3>${h}</h3>${eqs.map(e=>`<div class="eq">${tex(e)}</div>`).join('')}${note?`<p class="note">${note}</p>`:''}</li>`),mm=v=>f(v,3);
+ add('Pedal spindle: bending at the root',[`M_s=F\\,e=(${f(r.F)})(${mm(r.e)})=\\mathbf{${f(r.Ms)}\\ N\\cdot m},\\quad V=F=${f(r.F)}\\ \\text{N},\\quad T_s=0`,`\\sigma_s=\\dfrac{32M_s}{\\pi d_s^3}=\\dfrac{32(${f(r.Ms)})}{\\pi(${mm(r.ds)})^3}=\\mathbf{${f(r.ss)}\\ MPa}`,`n_s=\\dfrac{S_y}{\\sigma_s}=\\dfrac{${r.Sys}}{${f(r.ss)}}=\\mathbf{${r.ns.toFixed(2)}}`],`The pedal body spins on bearings around the spindle, so the spindle carries no torque. At the outer fiber σ₂ = 0, so σ′ = σ₁ = σ_s. Neutral-axis check: τ = 4V/3A = ${f(r.tVs)} MPa → n = ${r.nsNA.toFixed(1)}, not critical.`);
+ add('Crank torque and chain pull',[`T=F\\,L\\cos\\theta=(${f(r.F)})(${mm(r.L)})\\cos ${s.th}^\\circ=\\mathbf{${f(r.T)}\\ N\\cdot m}`,`r_c=\\dfrac{p}{2\\sin(180^\\circ/N)}=\\dfrac{12.7}{2\\sin(180^\\circ/${s.N})}=${f(r.rc*1000)}\\ \\text{mm},\\quad P=\\dfrac{T}{r_c}=\\dfrac{${f(r.T)}}{${mm(r.rc)}}=\\mathbf{${f(r.P)}\\ N}`],'Chain pitch p = 12.7 mm (½ inch). The chain top run pulls the chainring rearward.');
+ add('Loads delivered to the axle end',[`a=e+\\tfrac{t}{2}=${s.e}+${s.t/2}=${f(r.a*1000)}\\ \\text{mm},\\quad F\\cdot a=(${f(r.F)})(${mm(r.a)})=\\mathbf{${f(r.F*r.a)}\\ N\\cdot m}`],'Moving F from the pedal to the axle end adds the couple F·a (pedal offset, bends the axle) and the torque T (crank lever, twists it).');
+ add('Reactions, vertical plane (y–z)',[`\\textstyle\\sum M_B=0:\\ R_{Ay}(z_B-z_A)=F(z_B+a)\\Rightarrow R_{Ay}=\\dfrac{${f(r.F)}(${mm(r.zB)}+${mm(r.a)})}{${mm(r.span)}}=\\mathbf{${f(r.RAy)}\\ N}\\uparrow`,`\\textstyle\\sum F_y=0:\\ R_{By}=F-R_{Ay}=${f(r.F)}-${f(r.RAy)}=\\mathbf{${f(r.RBy)}\\ N}`],'Negative R_By means bearing B pulls the axle down: the crank levers the axle over bearing A.');
+ add('Reactions, horizontal plane (x–z)',[`\\textstyle\\sum M_A=0:\\ R_{Bx}(z_B-z_A)=P(z_C-z_A)\\Rightarrow R_{Bx}=\\dfrac{${f(r.P)}(${mm(r.zc-r.zA)})}{${mm(r.span)}}=\\mathbf{${f(r.RBx)}\\ N}`,`R_{Ax}=P-R_{Bx}=\\mathbf{${f(r.RAx)}\\ N}`],'Axial force N = 0: all loads are perpendicular to the axle.');
+ const A=r.sec[0],B=r.sec[1];
+ add('Section cuts at the bearings',[`\\text{A}:\\ M_{yz}=F(z_A+a)=${f(A.Mv)},\\ M_{xz}=${f(A.Mh)},\\ M=\\mathbf{${f(A.M)}\\ N\\cdot m}`,`\\text{B}:\\ M_{yz}=${f(B.Mv)},\\ M_{xz}=${f(B.Mh)},\\ M=\\sqrt{${fp(B.Mv)}^2+${fp(B.Mh)}^2}=\\mathbf{${f(B.M)}\\ N\\cdot m}`],`Moments are linear between supports and loads, so the peaks sit at A or B. Both carry T = ${f(r.T)} N·m, so the larger resultant governs: <b>critical section ${r.cr.n}</b>.`);
+ add('Hollow axle section properties',[`I=\\dfrac{\\pi(D_o^4-D_i^4)}{64}=\\dfrac{\\pi(${mm(r.Do)}^4-${mm(r.Di)}^4)}{64}=${(r.I*1e9).toFixed(2)}\\times10^{-9}\\ \\text{m}^4,\\quad J=2I,\\quad c=${mm(r.c)}\\ \\text{m}`]);
+ add(`Stresses at the outer fiber of ${r.cr.n}`,[`\\sigma_x=\\dfrac{Mc}{I}=\\dfrac{(${f(r.cr.M)})(${mm(r.c)})}{${(r.I*1e9).toFixed(2)}\\times10^{-9}}=\\mathbf{${f(r.sig)}\\ MPa}`,`\\tau_{xy}=\\dfrac{Tc}{J}=\\dfrac{(${f(r.T)})(${mm(r.c)})}{${(r.J*1e9).toFixed(2)}\\times10^{-9}}=\\mathbf{${f(r.tau)}\\ MPa}`]);
+ add('Principal stresses and maximum shear',[`\\sigma_{1,2}=\\dfrac{\\sigma_x}{2}\\pm\\sqrt{\\left(\\dfrac{\\sigma_x}{2}\\right)^2+\\tau_{xy}^2}=${f(r.sig/2)}\\pm\\sqrt{${f(r.sig/2)}^2+${f(r.tau)}^2}`,`\\sigma_1=\\mathbf{${f(r.s1)}\\ MPa},\\ \\sigma_2=\\mathbf{${f(r.s2)}\\ MPa},\\ \\tau_{max}=\\dfrac{\\sigma_1-\\sigma_2}{2}=\\mathbf{${f(r.R)}\\ MPa}`]);
+ add('Second point: neutral axis (transverse shear + torsion)',[`V=${f(r.V)}\\ \\text{N},\\quad Q=\\tfrac{2}{3}(R_o^3-R_i^3),\\quad \\tau_V=\\dfrac{VQ}{I\\,t}=\\mathbf{${f(r.tV)}\\ MPa}`,`\\tau_{NA}=\\tau_{xy}+\\tau_V=${f(r.tau)}+${f(r.tV)}=${f(r.tNA)}\\ \\text{MPa},\\quad \\sigma'_{NA}=\\sqrt3\\,\\tau_{NA}=\\mathbf{${f(r.vmNA)}\\ MPa}`],`Conservative: the largest transverse shear is added to the torsional shear with σ = 0. Governing point: <b>${r.gpt}</b>.`);
+ add('von Mises and factor of safety',[`\\sigma'=\\sqrt{\\sigma_x^2+3\\tau_{xy}^2}=\\sqrt{${f(r.sig)}^2+3(${f(r.tau)})^2}=\\mathbf{${f(r.vm)}\\ MPa}`,`n_{axle}=\\dfrac{S_y}{\\max(\\sigma',\\sigma'_{NA})}=\\dfrac{${r.Sya}}{${f(r.vmax)}}=\\mathbf{${r.na.toFixed(2)}},\\qquad n_{spindle}=${r.ns.toFixed(2)}`,`n=\\min(n_{axle},n_{spindle})=\\mathbf{${r.n.toFixed(2)}}\\ \\ (\\text{${r.gov} governs})`],`Ductile steels → distortion-energy (von Mises). Tresca check at the outer fiber: n = S_y/2τ_max = ${r.nT.toFixed(2)}.`);
+ return L.join('');
+}
+function run(){
+ const s=S,w=document.getElementById('warn');let msg='';
+ if(s.Di>=s.Do)msg='Axle inner diameter must be smaller than the outer diameter.';w.textContent=msg;if(msg)return;
+ document.getElementById('thv').textContent=s.th+'°';
+ const r=solve(s);
+ document.getElementById('verdict').textContent=`Factor of safety ${r.n.toFixed(2)}: the ${r.gov} fails first`;document.getElementById('vsub').textContent=r.n>=2?'Safe with a comfortable margin.':r.n>=1?'Does not yield, but the margin is low for a rotating part.':'Yields: the part is overloaded.';
+ document.getElementById('big').innerHTML=[[`${f(r.T)} N·m`,'Crank torque T'],[`${f(r.P)} N`,'Chain pull P'],[`${f(r.ss)} MPa`,'Spindle bending stress'],[`${r.ns.toFixed(2)}`,'Spindle n'],[`${f(r.vmax)} MPa`,`Axle von Mises (${r.cr.n}, ${r.gpt})`],[`${r.na.toFixed(2)}`,'Axle n']]
+  .map(([b,t],i)=>`<div><b ${(i==3&&r.gov=='spindle')||(i==5&&r.gov=='axle')?'style="color:var(--force)"':''}>${b}</b><small>${t}</small>${i==3||i==5?`<div class="bar"><i style="width:${Math.min(100,(i==3?r.ns:r.na)/4*100)}%"></i></div>`:''}</div>`).join('');
+ document.getElementById('side').innerHTML=side(r,s);if(window.build3d)window.build3d(s);document.getElementById('top').innerHTML=top(r,s);
+ document.getElementById('fbdS').innerHTML=fbdS(r,s);document.getElementById('fbdV').innerHTML=fbdA(r,'v');document.getElementById('fbdH').innerHTML=fbdA(r,'h');document.getElementById('cut').innerHTML=cutFig(r);
+ const zm=r.zc*1.02,zz=x=>x*zm,j=[r.zA/zm,r.zB/zm,r.zc/zm];
+ const v1=x=>r.Vy(zz(x)),v2=x=>r.Vx(zz(x));v1.j=v2.j=j;
+ document.getElementById('dV').innerHTML=plot([v1,v2],[css('--force'),css('--mom')],['V_y (y–z plane)','V_x (x–z plane)'],230);
+ document.getElementById('dM').innerHTML=plot([x=>r.Mv(zz(x)),x=>r.Mh(zz(x)),x=>Math.hypot(r.Mv(zz(x)),r.Mh(zz(x)))],[css('--force'),css('--mom'),css('--ink')],['M (y–z)','M (x–z)','Resultant M'],230,r.sec.map(q=>[q.z/zm,q.M,`${q.n}: ${f(q.M)}`]));
+ const tq=x=>r.Tq(zz(x));tq.j=j;document.getElementById('dT').innerHTML=plot([tq],[css('--mom')],['T'],160);
+ const ths=[];for(let a=-90;a<=90;a+=5)ths.push(a);
+ document.getElementById('sweep').innerHTML=lineChart(ths,[ths.map(a=>solve({...s,th:a}).na),ths.map(a=>solve({...s,th:a}).ns)],[css('--ink'),css('--mom')],['axle n','spindle n'],'crank angle θ (°)','',[s.th,r.na,`θ=${s.th}° → axle n=${r.na.toFixed(2)}`],620,230);
+ document.getElementById('steps').innerHTML=steps(r,s);document.getElementById('mohr').innerHTML=mohr(r);
+ const wall=(s.Do-s.Di)/2,ds=[];for(let d=Math.max(15,2*wall+1);d<=35;d+=0.5)ds.push(d);
+ document.getElementById('fosd').innerHTML=lineChart(ds,[ds.map(d=>solve({...s,Do:d,Di:d-2*wall}).na)],[css('--ink')],[`wall ${wall} mm`],'axle outer diameter (mm)','',[s.Do,r.na,`${s.Do} mm → n=${r.na.toFixed(2)}`],520,300);
+}
+sync();
+const go=()=>run();if(window.katex)go();else window.addEventListener('load',go);
+new MutationObserver(go).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
+}
+</script>
+</body>
+</html>
